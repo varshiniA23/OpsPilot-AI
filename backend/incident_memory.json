@@ -1,0 +1,14 @@
+[
+    {
+        "incident_id": "INC-b63a3356",
+        "recommendation": "REC-1",
+        "feedback": "Restart database service approved",
+        "result": "successful resolution"
+    },
+    {
+        "incident_id": "INC-b63a3356",
+        "recommendation": "REC-1",
+        "feedback": "Restart database service approved",
+        "result": "successful resolution"
+    }
+]
