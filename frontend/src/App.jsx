@@ -79,7 +79,7 @@ export default function App() {
         <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "32px", padding: "0 8px" }}>
           <div style={{
             width: "36px", height: "36px", borderRadius: "8px", background: "linear-gradient(135deg, var(--primary) 0%, var(--accent-cyan) 100%)",
-            display: "flex", alignItems: "center", justifyCenter: "center", color: "#fff", boxShadow: "var(--primary-glow) 0px 0px 12px"
+            display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", boxShadow: "var(--primary-glow) 0px 0px 12px"
           }}>
             <Terminal size={18} style={{ margin: "auto" }} />
           </div>
@@ -141,23 +141,23 @@ export default function App() {
               Active Agent Statuses
             </span>
             <div style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "0 8px" }}>
-              <div style={{ display: "flex", alignItems: "center", justifySpaceBetween: "space-between", fontSize: "12px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px" }}>
                 <span style={{ color: "var(--text-secondary)" }}>Planner Agent</span>
                 <span className="pulse-dot success"></span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", justifySpaceBetween: "space-between", fontSize: "12px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px" }}>
                 <span style={{ color: "var(--text-secondary)" }}>Log Analyst</span>
                 <span className={`pulse-dot \${view === "detail" && activeIncident?.status === "ACTIVE" ? "running" : "success"}`}></span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", justifySpaceBetween: "space-between", fontSize: "12px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px" }}>
                 <span style={{ color: "var(--text-secondary)" }}>KB Retriever</span>
                 <span className="pulse-dot success"></span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", justifySpaceBetween: "space-between", fontSize: "12px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px" }}>
                 <span style={{ color: "var(--text-secondary)" }}>Impact Assessor</span>
                 <span className="pulse-dot success"></span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", justifySpaceBetween: "space-between", fontSize: "12px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "12px" }}>
                 <span style={{ color: "var(--text-secondary)" }}>Action Gen</span>
                 <span className="pulse-dot success"></span>
               </div>

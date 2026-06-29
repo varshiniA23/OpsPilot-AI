@@ -9,6 +9,7 @@ from app.routes import incidents
 from app.routes import recommendations
 from app.routes import approval
 from app.routes import analytics
+from app.routes import history
 
 
 app = FastAPI(
@@ -55,6 +56,12 @@ app.include_router(
     memory.router,
     prefix="/memory",
     tags=["Memory"]
+)
+
+app.include_router(
+    history.router,
+    prefix="/history",
+    tags=["History"]
 )
 
 @app.get("/")

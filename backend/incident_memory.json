@@ -10,5 +10,17 @@
         "recommendation": "REC-1",
         "feedback": "Restart database service approved",
         "result": "successful resolution"
+    },
+    {
+        "incident_id": "INC-338aaffa",
+        "recommendation": "REC-1",
+        "feedback": "Approved connection pool restart",
+        "result": "successful resolution"
+    },
+    {
+        "incident_id": "INC-edc8ec1a",
+        "recommendation": "REC-1",
+        "feedback": "Approved from SRE control center",
+        "result": "successful resolution"
     }
 ]

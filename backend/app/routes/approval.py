@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from app.memory.store import save_memory
 from app.database.db import SessionLocal
-from app.models.incident import Approval
+from app.models.incident import Approval, Incident
 from app.schemas.approval_schema import ApprovalRequest
 
 
@@ -35,6 +35,12 @@ def approve(
 
 
     if request.approved:
+
+        # Update matching incident state in the database to RESOLVED
+        incident = db.query(Incident).filter(Incident.id == request.incident_id).first()
+        if incident:
+            incident.status = "RESOLVED"
+            db.commit()
 
         save_memory({
 

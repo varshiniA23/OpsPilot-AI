@@ -1,66 +1,24 @@
-import re
-
+from app.services.agents import run_agents_workflow
 
 def analyze_incident(incident):
-
-    logs = incident.logs.lower()
-
-
-    root_cause = "Unknown"
-
-    confidence = 60
-
-
-    if "database" in logs or "timeout" in logs:
-        root_cause = "Database connection failure"
-        confidence = 90
-
-
-    elif "memory" in logs:
-        root_cause = "Memory exhaustion issue"
-        confidence = 85
-
-
-    elif "access denied" in logs:
-        root_cause = "Permission configuration issue"
-        confidence = 88
-
-
-    recommendations = []
-
-
-    if "database" in root_cause.lower():
-
-        recommendations.append(
-        {
-          "id":"REC-1",
-          "action":"Restart Database Service",
-          "confidence":92,
-          "risk":"LOW",
-          "reasoning":
-          "Database timeout pattern detected in logs"
-        })
-
-
-    else:
-
-        recommendations.append(
-        {
-          "id":"REC-1",
-          "action":"Investigate Service Logs",
-          "confidence":70,
-          "risk":"MEDIUM",
-          "reasoning":
-          "AI detected abnormal service behaviour"
-        })
-
-
+    incident_data = {
+        "id": incident.id,
+        "title": incident.title,
+        "service": incident.service,
+        "severity": incident.severity,
+        "logs": incident.logs,
+        "description": incident.description
+    }
+    
+    # Execute the LangGraph orchestrated agent workflow
+    result = run_agents_workflow(incident_data)
+    
+    root_cause = result.get("root_cause", {}).get("cause", "Unknown failure details")
+    confidence = result.get("root_cause", {}).get("confidence", 70)
+    recommendations = result.get("recommendations", [])
+    
     return {
-
-        "rootCause":root_cause,
-
-        "confidence":confidence,
-
-        "recommendations":recommendations
-
+        "rootCause": root_cause,
+        "confidence": confidence,
+        "recommendations": recommendations
     }
